@@ -172,6 +172,12 @@
   }
   .card h3{ font-size:1.1rem; margin-bottom:0.7rem; font-weight:500; }
   .card p{ font-size:0.92rem; }
+  .card p a{ color:var(--sage-deep); text-decoration:underline; }
+  .rate-list{ display:flex; flex-direction:column; gap:0.55rem; margin-top:0.9rem; }
+  .rate-row{ display:flex; justify-content:space-between; gap:1rem; font-size:0.88rem; padding-bottom:0.55rem; border-bottom:1px solid var(--line); }
+  .rate-row:last-child{ border-bottom:none; padding-bottom:0; }
+  .rate-row .name{ color:#4A4839; }
+  .rate-row .price{ color:var(--wood); font-weight:500; white-space:nowrap; }
   .edit-note{
     margin-top:0.9rem;
     border:1px dashed var(--sage-deep);
@@ -381,18 +387,46 @@
     </div>
     <div class="card">
       <h3>Getting Here</h3>
-      <p>Roughly 2.5–3 hours by car from NYC, via the NY Thruway toward Windham/Hensonville. Closest regional airport is Albany (ALB), about 1 hour away.</p>
-      <div class="edit-note">Add shuttle info or carpool coordination here once confirmed.</div>
+      <p>You'll need your own car. Windham is a small mountain community — there are no regular taxis, rideshares, or public transit. If you don't have a car, please plan to rent one or carpool with another group.</p>
     </div>
     <div class="card">
-      <h3>Staying at The Henson</h3>
-      <p>The Henson's 16 rooms will fill fast — book early.</p>
-      <div class="edit-note">Add your room block name/code and booking link + cutoff date here.</div>
+      <h3>Air Travel</h3>
+      <p>Closest airports to Windham, NY:</p>
+      <div class="rate-list">
+        <div class="rate-row"><span class="name">Albany International (ALB)</span><span class="price">70 min</span></div>
+        <div class="rate-row"><span class="name">Newark International (EWR)</span><span class="price">2.5 hr</span></div>
+        <div class="rate-row"><span class="name">LaGuardia (LGA)</span><span class="price">2.5 hr</span></div>
+        <div class="rate-row"><span class="name">JFK International</span><span class="price">3 hr</span></div>
+      </div>
     </div>
     <div class="card">
-      <h3>Nearby Alternatives</h3>
-      <p>Windham and the surrounding Hensonville/Greene County area offer additional inns and rentals for guests who'd like more options.</p>
-      <div class="edit-note">List 2–3 backup hotel or Airbnb recommendations here.</div>
+      <h3>Weekend Lodging</h3>
+      <p>We've reserved a room block at <a href="https://www.windhammountainclub.com/outpost/" target="_blank" rel="noopener">The Outpost Hotel &amp; Windwood Condos</a>, owned by Windham Mountain Club in the heart of Windham.</p>
+      <p style="margin-top:0.6rem;">Rooms are first come, first served, and Windham accommodations can be hard to come by — we recommend booking as soon as you can. <strong>Rooms must be booked by August 1st.</strong></p>
+      <p style="margin-top:0.6rem;">To reserve, contact the Lodging Team directly and reference the <strong>DeNise &amp; Hickok Room Block</strong> along with your stay dates. The front desk can walk you through the room options below in more detail.</p>
+      <p style="margin-top:0.6rem;">Email: <a href="mailto:lodging@windhammountainclub.com">lodging@windhammountainclub.com</a><br>Phone: <a href="tel:+15187343000">518-734-3000</a></p>
+    </div>
+    <div class="card">
+      <h3>Hotel Rooms</h3>
+      <div class="rate-list">
+        <div class="rate-row"><span class="name">Standard King</span><span class="price">$400/night</span></div>
+        <div class="rate-row"><span class="name">Grand King</span><span class="price">$450/night</span></div>
+        <div class="rate-row"><span class="name">Standard Double Queen</span><span class="price">$475/night</span></div>
+        <div class="rate-row"><span class="name">Grand Double King</span><span class="price">$550/night</span></div>
+        <div class="rate-row"><span class="name">Ground Double Queen</span><span class="price">$500/night</span></div>
+        <div class="rate-row"><span class="name">Standard Queen</span><span class="price">$350/night</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Condos</h3>
+      <div class="rate-list">
+        <div class="rate-row"><span class="name">Presidential Two Bedroom</span><span class="price">$350/night</span></div>
+        <div class="rate-row"><span class="name">Two Bedroom, Queen &amp; 2 Bunks</span><span class="price">$350/night</span></div>
+        <div class="rate-row"><span class="name">Two Bedroom, Queen &amp; 2 Twins</span><span class="price">$335/night</span></div>
+        <div class="rate-row"><span class="name">Two Bedroom Condo</span><span class="price">$335/night</span></div>
+        <div class="rate-row"><span class="name">One Bedroom Condo</span><span class="price">$270/night</span></div>
+        <div class="rate-row"><span class="name">Studio Condo</span><span class="price">$250/night</span></div>
+      </div>
     </div>
   </div>
 </section>
