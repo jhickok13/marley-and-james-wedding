@@ -189,54 +189,6 @@
     background:var(--sage-pale);
   }
 
-  /* RSVP */
-  .rsvp-wrap{
-    background:var(--sage-deep);
-    border-radius:3px;
-    padding:3.2rem 2rem;
-    color:var(--cream);
-  }
-  .rsvp-wrap .section-head h2{ color:var(--cream); }
-  .rsvp-wrap .label{ color:var(--sage-pale); }
-  .rsvp-wrap .sprig path{ stroke:var(--sage-pale); }
-  form{ display:flex; flex-direction:column; gap:1.3rem; max-width:540px; margin:0 auto; }
-  .field{ display:flex; flex-direction:column; gap:0.4rem; }
-  .field label{ font-size:0.7rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--sage-pale); }
-  .field input[type="text"], .field input[type="number"], .field textarea, .field select{
-    background:rgba(250,247,239,0.1);
-    border:1px solid rgba(250,247,239,0.35);
-    border-radius:2px;
-    padding:0.7rem 0.85rem;
-    color:var(--cream);
-    font-family:'Jost', sans-serif;
-    font-size:0.98rem;
-  }
-  .field select option{ color:var(--ink); }
-  .field textarea{ resize:vertical; min-height:70px; }
-  .field input::placeholder, .field textarea::placeholder{ color:rgba(250,247,239,0.45); }
-  .radio-row{ display:flex; gap:1.5rem; flex-wrap:wrap; }
-  .radio-row label{ display:flex; align-items:center; gap:0.5rem; text-transform:none; letter-spacing:0; font-weight:400; font-size:0.95rem; color:var(--cream); }
-  .day-checks{ display:flex; gap:1.5rem; flex-wrap:wrap; }
-  .day-checks label{ display:flex; align-items:center; gap:0.5rem; font-size:0.92rem; text-transform:none; letter-spacing:0; font-weight:400; color:var(--cream); }
-  button[type="submit"]{
-    margin-top:0.5rem;
-    background:var(--cream);
-    color:var(--sage-deep);
-    border:none;
-    border-radius:2px;
-    padding:0.95rem 1.5rem;
-    font-size:0.78rem;
-    font-weight:500;
-    letter-spacing:0.16em;
-    text-transform:uppercase;
-    cursor:pointer;
-    transition:transform 0.15s ease, background 0.15s ease;
-  }
-  button[type="submit"]:hover{ background:#fff; transform:translateY(-1px); }
-  button[type="submit"]:disabled{ opacity:0.6; cursor:default; transform:none; }
-  .rsvp-status{ font-size:0.85rem; min-height:1.2em; }
-  .rsvp-status.ok{ color:var(--sage-pale); }
-  .rsvp-status.err{ color:#E3B08C; }
 
   /* REGISTRY */
   .registry-note{
@@ -299,7 +251,6 @@
 <nav>
   <a href="#schedule">Schedule</a>
   <a href="#travel">Travel &amp; Lodging</a>
-  <a href="#rsvp">RSVP</a>
   <a href="#registry">Registry</a>
   <a href="#faq">FAQ</a>
   <a href="#gallery">Gallery</a>
@@ -422,77 +373,6 @@
   </div>
 </section>
 
-<section id="rsvp">
-  <div class="rsvp-wrap">
-    <div class="section-head">
-      <div class="label">Kindly Reply</div>
-      <h2>RSVP</h2>
-      <svg class="sprig" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
-        <path d="M2,15 C15,10 25,10 30,15 C35,10 45,10 58,15"/>
-        <ellipse cx="30" cy="15" rx="2.4" ry="2.4"/>
-      </svg>
-    </div>
-    <form id="rsvpForm" action="https://formspree.io/f/xkjwjnyk" method="POST">
-      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-      <input type="hidden" name="_subject" value="New wedding RSVP">
-      <div class="field">
-        <label for="name">Full name(s)</label>
-        <input type="text" id="name" name="name" placeholder="Jordan Smith (+ guest name if applicable)" required>
-      </div>
-
-      <div class="field">
-        <label>Will you be joining us?</label>
-        <div class="radio-row">
-          <label><input type="radio" name="attending" value="yes" required> Joyfully accept</label>
-          <label><input type="radio" name="attending" value="no"> Regretfully decline</label>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Which day(s)?</label>
-        <div class="day-checks">
-          <label><input type="checkbox" name="day" value="Friday welcome drinks"> Fri — Welcome Drinks</label>
-          <label><input type="checkbox" name="day" value="Saturday wedding"> Sat — Wedding</label>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="guests">Number attending (incl. you)</label>
-        <input type="number" id="guests" name="guests" min="1" max="10" value="1">
-      </div>
-
-      <div class="field">
-        <label for="meal">Meal preference</label>
-        <select id="meal" name="meal">
-          <option value="No preference">No preference</option>
-          <option value="Meat">Meat</option>
-          <option value="Fish">Fish</option>
-          <option value="Vegetarian">Vegetarian</option>
-          <option value="Vegan">Vegan</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="dietary">Dietary restrictions / allergies</label>
-        <textarea id="dietary" name="dietary" placeholder="Let us know here"></textarea>
-      </div>
-
-      <div class="field">
-        <label for="song">Song that'll get you on the dance floor</label>
-        <input type="text" id="song" name="song" placeholder="Optional">
-      </div>
-
-      <div class="field">
-        <label for="note">Note for Marley & James</label>
-        <textarea id="note" name="note" placeholder="Optional"></textarea>
-      </div>
-
-      <button type="submit" id="submitBtn">Submit RSVP</button>
-      <div class="rsvp-status" id="rsvpStatus" role="status"></div>
-    </form>
-  </div>
-</section>
-
 <section id="registry">
   <div class="section-head">
     <h2>Registry</h2>
@@ -556,45 +436,6 @@
   M &amp; J &nbsp;·&nbsp; SEPT 17–19, 2027 &nbsp;·&nbsp; HENSONVILLE, NY
 </footer>
 
-<script>
-  const form = document.getElementById('rsvpForm');
-  const statusEl = document.getElementById('rsvpStatus');
-  const submitBtn = document.getElementById('submitBtn');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    submitBtn.disabled = true;
-    statusEl.textContent = 'Sending...';
-    statusEl.className = 'rsvp-status';
-
-    const attending = form.querySelector('input[name="attending"]:checked')?.value;
-    const formData = new FormData(form);
-    formData.set('submittedAt', new Date().toISOString());
-
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
-      });
-
-      if (response.ok) {
-        statusEl.textContent = attending === 'yes'
-          ? "You're on the list — thank you!"
-          : "We'll miss you — thanks for letting us know.";
-        statusEl.className = 'rsvp-status ok';
-        form.reset();
-      } else {
-        throw new Error('submission failed');
-      }
-    } catch (err) {
-      statusEl.textContent = "Something went wrong — please try again in a moment.";
-      statusEl.className = 'rsvp-status err';
-    } finally {
-      submitBtn.disabled = false;
-    }
-  });
-</script>
 
 </body>
 </html>
