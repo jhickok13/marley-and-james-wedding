@@ -251,17 +251,12 @@
   }
 
   /* FAQ */
-  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-item{ border-bottom:1px solid var(--line); padding:1.3rem 0; }
   .faq-item:first-child{ border-top:1px solid var(--line); }
   .faq-q{
-    width:100%; text-align:left; background:none; border:none; cursor:pointer;
-    padding:1.3rem 0; display:flex; justify-content:space-between; align-items:center; gap:1rem;
     font-family:'Fraunces', serif; font-size:1.08rem; font-weight:450; color:var(--ink);
   }
-  .faq-q .plus{ color:var(--sage-deep); font-size:1.1rem; transition:transform 0.2s ease; flex-shrink:0; font-family:'Jost',sans-serif; }
-  .faq-item.open .faq-q .plus{ transform:rotate(45deg); }
-  .faq-a{ max-height:0; overflow:hidden; transition:max-height 0.3s ease; font-size:0.94rem; color:#5A5847; }
-  .faq-a p{ padding-bottom:1.3rem; }
+  .faq-a{ margin-top:0.5rem; font-size:0.94rem; color:#5A5847; }
 
   /* GALLERY */
   .gallery{ display:grid; grid-template-columns:repeat(3, 1fr); gap:0.7rem; }
@@ -300,7 +295,7 @@
 
 <nav>
   <a href="#schedule">Schedule</a>
-  <a href="#travel">Travel</a>
+  <a href="#travel">Travel &amp; Lodging</a>
   <a href="#rsvp">RSVP</a>
   <a href="#registry">Registry</a>
   <a href="#faq">FAQ</a>
@@ -361,13 +356,6 @@
     </div>
   </div>
 
-  <div class="day-block">
-    <div class="day-title"><span class="num">Day Three</span><h3>Sunday, September 19</h3></div>
-    <div class="stop">
-      <div class="stop-time">10:00 AM</div>
-      <div><div class="stop-name">Farewell Brunch</div><div class="stop-note">At The Henson. Runs until 1:00 PM.</div></div>
-    </div>
-  </div>
 </section>
 
 <section id="travel">
@@ -512,8 +500,7 @@
       <ellipse cx="30" cy="15" rx="2.4" ry="2.4"/>
     </svg>
   </div>
-  <p class="registry-note">Your presence at The Henson is the only gift we need. For those who'd like to do more, details will be added here soon.</p>
-  <div class="edit-note" style="max-width:520px; margin:0 auto;">Add registry links or honeymoon fund details here once finalized.</div>
+  <p class="registry-note">Registry details will be added here soon.</p>
 </section>
 
 <section id="faq">
@@ -527,24 +514,12 @@
   </div>
 
   <div class="faq-item">
-    <button class="faq-q"><span>What should I wear?</span><span class="plus">+</span></button>
-    <div class="faq-a"><p>Cocktail attire, mountain-ready. The ceremony and reception are outdoors on the lawn, and evenings cool off fast — bring a layer or wrap.</p></div>
+    <div class="faq-q">Are kids welcome?</div>
+    <div class="faq-a"><p>While we adore your little ones, our wedding weekend will be an adults-only celebration. We hope you'll take this opportunity to enjoy a weekend away with us!</p></div>
   </div>
   <div class="faq-item">
-    <button class="faq-q"><span>What if it rains?</span><span class="plus">+</span></button>
-    <div class="faq-a"><p>The Henson has indoor space to move the celebration if needed. Either way, the day goes on.</p></div>
-  </div>
-  <div class="faq-item">
-    <button class="faq-q"><span>Are kids welcome?</span><span class="plus">+</span></button>
-    <div class="faq-a"><p>[Add your policy here — e.g. adults-only celebration, or kids welcome.]</p></div>
-  </div>
-  <div class="faq-item">
-    <button class="faq-q"><span>Is there parking?</span><span class="plus">+</span></button>
+    <div class="faq-q">Is there parking?</div>
     <div class="faq-a"><p>Yes — The Henson offers free on-site parking for all guests.</p></div>
-  </div>
-  <div class="faq-item">
-    <button class="faq-q"><span>What's the RSVP deadline?</span><span class="plus">+</span></button>
-    <div class="faq-a"><p>[Add your RSVP deadline date here.]</p></div>
   </div>
 </section>
 
@@ -580,27 +555,6 @@
 </footer>
 
 <script>
-  document.querySelectorAll('.faq-item').forEach(item => {
-    const btn = item.querySelector('.faq-q');
-    const ans = item.querySelector('.faq-a');
-    btn.addEventListener('click', () => {
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(other => {
-        if(other !== item){
-          other.classList.remove('open');
-          other.querySelector('.faq-a').style.maxHeight = null;
-        }
-      });
-      if(isOpen){
-        item.classList.remove('open');
-        ans.style.maxHeight = null;
-      } else {
-        item.classList.add('open');
-        ans.style.maxHeight = ans.scrollHeight + 'px';
-      }
-    });
-  });
-
   const form = document.getElementById('rsvpForm');
   const statusEl = document.getElementById('rsvpStatus');
   const submitBtn = document.getElementById('submitBtn');
